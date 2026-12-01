@@ -33,12 +33,16 @@ export function CodeEditor({
   onAnalyze,
   isLoading,
   fontSize = 14,
+  actionLabel = "Analyze Code",
+  loadingLabel = "Analyzing Code...",
+  canAnalyze: canAnalyzeOverride,
 }) {
   const [copied, setCopied] = useState(false);
   const fileInputRef = useRef(null);
   const textareaRef = useRef(null);
   const preRef = useRef(null);
   const gutterRef = useRef(null);
+  const canAnalyze = canAnalyzeOverride ?? Boolean(code.trim());
 
   const lines = useMemo(() => {
     const count = Math.max(1, code.split("\n").length);
@@ -271,18 +275,18 @@ export function CodeEditor({
         <Button
           type="button"
           onClick={onAnalyze}
-          disabled={isLoading || !code.trim() || code.length > 10_000}
+          disabled={isLoading || !canAnalyze || code.length > 10_000}
           className="w-full sm:w-auto gap-2 bg-linear-to-r from-indigo-600 via-violet-600 to-cyan-600 text-white shadow-md shadow-indigo-500/20 hover:opacity-95 disabled:opacity-50"
         >
           {isLoading ? (
             <>
               <Loader2 className="h-4 w-4 animate-spin" />
-              Analyzing Code...
+              {loadingLabel}
             </>
           ) : (
             <>
               <Play className="h-4 w-4 fill-current" />
-              Analyze Code
+              {actionLabel}
             </>
           )}
         </Button>

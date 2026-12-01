@@ -11,6 +11,8 @@ Paste your code, pick a language, and get back:
 - 📖 **Readability improvements**
 - ♻️ **Refactored code**
 - 🎓 **Mentor-style explanation**
+- 🧭 **Line-by-line code walkthrough**
+- 📦 **Library and dependency analysis**
 - 🏆 **Quality score (1–10)**
 
 ---
@@ -138,6 +140,14 @@ PYTHON_PATH=C:\Python312\python.exe
 | Method | Path | Description |
 |---|---|---|
 | `POST` | `/api/review` | Submit code for AI review |
+| `POST` | `/api/explain` | Explain supported source code line by line |
+| `POST` | `/api/libraries` | Analyze imports and optional dependency manifests |
+
+Review history, editor preferences, and selected dependency manifests are held
+only in page memory. Supported project manifests include `package.json`,
+`requirements.txt`, `pyproject.toml`, `Cargo.toml`, `go.mod`, and `pom.xml`.
+Imports observed in source are reported separately from packages declared in
+dependency files; project folders are not uploaded or stored as a whole.
 
 ---
 

@@ -1,5 +1,10 @@
 import { NextResponse } from "next/server";
-import { reviewCode, ReviewServiceError } from "@/lib/llm-service";
+import {
+  analyzeLibraries,
+  explainCode,
+  reviewCode,
+  ReviewServiceError,
+} from "@/lib/llm-service";
 
 // Vercel Hobby functions have a 60-second route limit.
 export const maxDuration = 60;
@@ -139,6 +144,45 @@ async function handleReview(request) {
   }
 }
 
+async function handleLearningRequest(request, feature, action, resultKey) {
+  try {
+    let body;
+    try {
+      body = await readJsonBody(request);
+    } catch (error) {
+      if (error instanceof RequestBodyTooLargeError) {
+        return NextResponse.json(
+          { error: "Request body too large (max 128 KB)" },
+          { status: 413 }
+        );
+      }
+      if (!(error instanceof InvalidJsonBodyError)) throw error;
+      return NextResponse.json(
+        { error: "Invalid JSON in request body" },
+        { status: 400 }
+      );
+    }
+
+    const result = await action(body ?? {});
+    return NextResponse.json({ success: true, [resultKey]: result });
+  } catch (error) {
+    if (error instanceof ReviewServiceError) {
+      return NextResponse.json({ error: error.message }, { status: error.status });
+    }
+    console.error(`[api/${feature}] Unexpected ${feature} error:`, error?.name || "Error");
+    const lower = error?.message?.toLowerCase() || "";
+    const status = lower.includes("timed out")
+      ? 504
+      : lower.includes("temporarily unavailable")
+        ? 503
+        : 500;
+    return NextResponse.json(
+      { error: `The ${feature} service failed. Please try again.` },
+      { status }
+    );
+  }
+}
+
 // ─── Route Handlers ──────────────────────────────────────────────────────────
 
 export async function GET(request) {
@@ -150,6 +194,23 @@ export async function POST(request) {
 
   if (pathname === "/api/review") {
     return handleReview(request);
+  }
+  if (pathname === "/api/explain") {
+    return handleLearningRequest(
+      request,
+      "explain",
+      ({ code, language }) => explainCode(code, language),
+      "explanation"
+    );
+  }
+  if (pathname === "/api/libraries") {
+    return handleLearningRequest(
+      request,
+      "libraries",
+      ({ code, language, manifestFiles }) =>
+        analyzeLibraries(code ?? "", language, manifestFiles ?? []),
+      "analysis"
+    );
   }
 
   return NextResponse.json({ error: "Route not found" }, { status: 404 });

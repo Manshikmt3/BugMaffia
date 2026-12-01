@@ -1,9 +1,5 @@
-import { Inter } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
-import { ThemeProvider } from "next-themes";
-
-const inter = Inter({ subsets: ["latin"] });
 
 export const metadata = {
   title: "BugMaffia – The Code Has a New Boss.",
@@ -13,17 +9,10 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={inter.className}>
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="dark"
-          forcedTheme="dark"
-          storageKey="bugmaffia-theme"
-        >
-          {children}
-          <Toaster richColors position="bottom-right" />
-        </ThemeProvider>
+    <html lang="en" className="dark">
+      <body className="font-sans">
+        {children}
+        <Toaster richColors position="bottom-right" />
       </body>
     </html>
   );

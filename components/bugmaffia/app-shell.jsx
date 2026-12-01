@@ -8,6 +8,7 @@ import {
   History,
   LayoutDashboard,
   Menu,
+  Package,
   PanelLeftClose,
   PanelLeftOpen,
   Settings,
@@ -26,6 +27,8 @@ import { BugMaffiaMark } from "./brand-mark";
 const NAV_ITEMS = [
   { id: "dashboard", label: "Dashboard", icon: LayoutDashboard },
   { id: "review", label: "New Code Review", icon: Code2 },
+  { id: "explain", label: "Explain Code", icon: BookOpen },
+  { id: "libraries", label: "Library Analysis", icon: Package },
   { id: "history", label: "Review History", icon: History },
   { id: "documentation", label: "Documentation", icon: BookOpen },
   { id: "settings", label: "Settings", icon: Settings },

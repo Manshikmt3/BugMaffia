@@ -6,6 +6,10 @@ import { AppShell } from "@/components/bugmaffia/app-shell";
 import { CodeReviewView } from "@/components/bugmaffia/code-review-view";
 import { DashboardView } from "@/components/bugmaffia/dashboard-view";
 import { HistoryView } from "@/components/bugmaffia/history-view";
+import {
+  ExplainCodeView,
+  LibraryAnalysisView,
+} from "@/components/bugmaffia/learning-views";
 import { HelpView, SettingsView } from "@/components/bugmaffia/utility-views";
 
 export default function Home() {
@@ -15,21 +19,17 @@ export default function Home() {
   const [review, setReview] = useState(null);
   const [reviewError, setReviewError] = useState("");
   const [isReviewing, setIsReviewing] = useState(false);
-  const [editorFontSize, setEditorFontSize] = useState(() => {
-    if (typeof window === "undefined") return 14;
-    const savedSize = Number(
-      window.localStorage.getItem("bugmaffia-editor-font-size")
-    );
-    return Number.isFinite(savedSize) && savedSize >= 12 && savedSize <= 20
-      ? savedSize
-      : 14;
-  });
+  const [explanation, setExplanation] = useState(null);
+  const [explanationError, setExplanationError] = useState("");
+  const [isExplaining, setIsExplaining] = useState(false);
+  const [libraryAnalysis, setLibraryAnalysis] = useState(null);
+  const [libraryError, setLibraryError] = useState("");
+  const [isAnalyzingLibraries, setIsAnalyzingLibraries] = useState(false);
+  const [editorFontSize, setEditorFontSize] = useState(14);
   const [sessionReviews, setSessionReviews] = useState([]);
 
   const changeEditorFontSize = (value) => {
-    const nextSize = Number(value);
-    setEditorFontSize(nextSize);
-    window.localStorage.setItem("bugmaffia-editor-font-size", String(nextSize));
+    setEditorFontSize(Number(value));
   };
 
   const startReview = () => {
@@ -54,12 +54,20 @@ export default function Home() {
   const updateCode = (nextCode) => {
     setCode(nextCode);
     if (review && nextCode !== review.code) setReview(null);
+    setExplanation(null);
+    setLibraryAnalysis(null);
     setReviewError("");
+    setExplanationError("");
+    setLibraryError("");
   };
 
   const updateLanguage = (nextLanguage) => {
     setLanguage(nextLanguage);
     if (review && nextLanguage !== review.language) setReview(null);
+    setExplanation(null);
+    setLibraryAnalysis(null);
+    setExplanationError("");
+    setLibraryError("");
   };
 
   const analyzeCode = async () => {
@@ -96,6 +104,61 @@ export default function Home() {
     }
   };
 
+  const explainCurrentCode = async () => {
+    if (!code.trim() || isExplaining) return;
+    setIsExplaining(true);
+    setExplanation(null);
+    setExplanationError("");
+    try {
+      const response = await fetch("/api/explain", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ code, language }),
+      });
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.error || "The code explanation could not be completed.");
+      }
+      setExplanation(data.explanation);
+      toast.success("Code explanation complete");
+    } catch (error) {
+      setExplanationError(error.message || "The code explanation could not be completed.");
+      toast.error(error.message || "The code explanation could not be completed.");
+    } finally {
+      setIsExplaining(false);
+    }
+  };
+
+  const analyzeCurrentLibraries = async (manifestFiles = []) => {
+    if ((!code.trim() && !manifestFiles.length) || isAnalyzingLibraries) return;
+    setIsAnalyzingLibraries(true);
+    setLibraryAnalysis(null);
+    setLibraryError("");
+    try {
+      const response = await fetch("/api/libraries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ code, language, manifestFiles }),
+      });
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.error || "Library analysis could not be completed.");
+      }
+      setLibraryAnalysis(data.analysis);
+      toast.success("Library analysis complete");
+    } catch (error) {
+      setLibraryError(error.message || "Library analysis could not be completed.");
+      toast.error(error.message || "Library analysis could not be completed.");
+    } finally {
+      setIsAnalyzingLibraries(false);
+    }
+  };
+
+  const clearLibraryResults = () => {
+    setLibraryAnalysis(null);
+    setLibraryError("");
+  };
+
   let page;
   if (activeTab === "dashboard") {
     page = (
@@ -118,6 +181,35 @@ export default function Home() {
         onCodeChange={updateCode}
         onLanguageChange={updateLanguage}
         onAnalyze={analyzeCode}
+      />
+    );
+  } else if (activeTab === "explain") {
+    page = (
+      <ExplainCodeView
+        code={code}
+        language={language}
+        explanation={explanation}
+        error={explanationError}
+        isLoading={isExplaining}
+        fontSize={editorFontSize}
+        onCodeChange={updateCode}
+        onLanguageChange={updateLanguage}
+        onExplain={explainCurrentCode}
+      />
+    );
+  } else if (activeTab === "libraries") {
+    page = (
+      <LibraryAnalysisView
+        code={code}
+        language={language}
+        analysis={libraryAnalysis}
+        error={libraryError}
+        isLoading={isAnalyzingLibraries}
+        fontSize={editorFontSize}
+        onCodeChange={updateCode}
+        onLanguageChange={updateLanguage}
+        onAnalyze={analyzeCurrentLibraries}
+        onInputsChange={clearLibraryResults}
       />
     );
   } else if (activeTab === "history") {

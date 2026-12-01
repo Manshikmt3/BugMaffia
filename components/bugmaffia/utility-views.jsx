@@ -16,7 +16,7 @@ export function SettingsView({ editorFontSize, onEditorFontSizeChange }) {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base"><FileCode2 className="h-4 w-4 text-primary" />Code editor</CardTitle>
-          <CardDescription>Editor preferences are saved in this browser.</CardDescription>
+          <CardDescription>Editor preferences stay in memory and reset when you leave or refresh.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-5">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
