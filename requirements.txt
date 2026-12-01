@@ -1,0 +1,5 @@
+# Python dependencies for BugMaffia
+# Install with: pip install -r requirements.txt
+
+google-genai
+python-dotenv

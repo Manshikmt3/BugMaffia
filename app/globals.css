@@ -1,0 +1,133 @@
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+/* BugMaffia dark theme */
+@layer base {
+  :root {
+    --background: 224 35% 6%;
+    --foreground: 213 31% 94%;
+    --card: 224 28% 10%;
+    --card-foreground: 213 31% 94%;
+    --popover: 224 28% 10%;
+    --popover-foreground: 213 31% 94%;
+    --primary: 245 86% 67%;
+    --primary-foreground: 224 35% 6%;
+    --secondary: 223 24% 15%;
+    --secondary-foreground: 213 31% 94%;
+    --muted: 223 24% 14%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 245 45% 18%;
+    --accent-foreground: 245 90% 82%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 223 22% 17%;
+    --input: 223 22% 17%;
+    --ring: 199 89% 58%;
+    --radius: 0.625rem;
+    --sidebar: 224 36% 8%;
+    --sidebar-foreground: 213 31% 90%;
+    --sidebar-border: 223 22% 16%;
+    --editor-bg: 224 34% 7%;
+    --editor-gutter: 224 34% 9%;
+    color-scheme: dark;
+  }
+
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background: hsl(var(--background));
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.2);
+  }
+
+  button,
+  a,
+  [role="tab"] {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    body,
+    [data-slot="card"],
+    [data-slot="button"] {
+      transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
+    }
+  }
+
+  code,
+  pre,
+  textarea.font-mono {
+    font-family: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Monaco,
+      Consolas, "Liberation Mono", "Courier New", monospace;
+  }
+}
+
+/* Lightweight Syntax Highlighting Tokens (Theme-Aware) */
+.tok-kw {
+  color: #7c3aed;
+  font-weight: 500;
+}
+.tok-str {
+  color: #059669;
+}
+.tok-num {
+  color: #d97706;
+}
+.tok-cmt {
+  color: #64748b;
+  font-style: italic;
+}
+.tok-fn {
+  color: #2563eb;
+}
+.tok-type {
+  color: #0891b2;
+}
+
+.dark .tok-kw {
+  color: #c084fc;
+}
+.dark .tok-str {
+  color: #34d399;
+}
+.dark .tok-num {
+  color: #fbbf24;
+}
+.dark .tok-cmt {
+  color: #64748b;
+}
+.dark .tok-fn {
+  color: #60a5fa;
+}
+.dark .tok-type {
+  color: #22d3ee;
+}
+
+/* Subtle custom scrollbars for editor & panels */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.5);
+}
