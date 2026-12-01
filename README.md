@@ -3,6 +3,7 @@
 > BugMaffia code review assistant built with **Next.js** and **Node.js**.
 >
 > **The Code Has a New Boss.**
+> 
 > **Live Demo - https://bugmaffia.vercel.app/**
 
 
