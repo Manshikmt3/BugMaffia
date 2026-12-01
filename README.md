@@ -33,21 +33,7 @@ Paste your code, pick a language, and get back:
 
 ## Setup
 
-### 1. Clone & install Node dependencies
-
-```bash
-git clone https://github.com/YOUR_USERNAME/code-review-assistant.git
-cd code-review-assistant
-npm install
-```
-
-### 2. Install Python dependencies only for Gemini
-
-```bash
-pip install -r requirements.txt
-```
-
-### 3. Configure environment variables
+### Configure environment variables
 
 Create `.env` from `.env.example` only if you do not already have one. Preserve existing values when adding configuration.
 
