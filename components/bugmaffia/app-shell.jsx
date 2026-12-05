@@ -12,7 +12,6 @@ import {
   PanelLeftClose,
   PanelLeftOpen,
   Settings,
-  Sparkles,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -54,9 +53,10 @@ function SidebarContent({
         <button
           type="button"
           onClick={() => onSelectTab("dashboard")}
-          className="flex items-center gap-2.5 text-left focus:outline-none"
+          className="flex items-center gap-2.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          aria-label="BugMaffia dashboard"
         >
-          <BugMaffiaMark className="h-10 w-10 shrink-0 drop-shadow-[0_4px_12px_rgba(124,58,237,0.35)]" />
+          <BugMaffiaMark className="h-9 w-9 shrink-0" />
           {(!collapsed || isMobile) && (
             <div className="leading-tight">
               <span className="block text-sm font-bold tracking-tight">
@@ -83,7 +83,7 @@ function SidebarContent({
       </div>
 
       {/* Navigation */}
-      <nav className="flex-1 space-y-1.5 p-3">
+      <nav aria-label="Primary navigation" className="flex-1 space-y-1 p-3">
         {NAV_ITEMS.map((item) => {
           const Icon = item.icon;
           const isActive = activeTab === item.id;
@@ -92,18 +92,19 @@ function SidebarContent({
               key={item.id}
               type="button"
               onClick={() => onSelectTab(item.id)}
+              aria-current={isActive ? "page" : undefined}
               title={collapsed && !isMobile ? item.label : undefined}
               className={cn(
-                "group flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-all",
+                "group flex w-full items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                 collapsed && !isMobile && "justify-center px-2",
                 isActive
-                  ? "bg-primary/12 text-primary shadow-sm ring-1 ring-primary/20 dark:bg-primary/15"
+                  ? "bg-accent text-accent-foreground"
                   : "text-muted-foreground hover:bg-muted/70 hover:text-foreground"
               )}
             >
               <Icon
                 className={cn(
-                  "h-4 w-4 shrink-0 transition-transform group-hover:scale-105",
+                  "h-4 w-4 shrink-0",
                   isActive ? "text-primary" : "text-muted-foreground"
                 )}
               />
@@ -130,18 +131,13 @@ function SidebarContent({
         </div>
       )}
 
-      {/* Footer status pill */}
+      {/* Session note */}
       {(!collapsed || isMobile) && (
-        <div className="border-t p-3">
-          <div className="rounded-lg border bg-card/60 px-3 py-2.5">
-            <div className="flex items-center gap-2 text-xs font-medium">
-              <span className="h-2 w-2 rounded-full bg-primary" />
-              <span>BugMaffia Engine</span>
-            </div>
-            <p className="mt-1 text-[11px] text-muted-foreground">
-              Server-side API integration
-            </p>
-          </div>
+        <div className="border-t px-4 py-3">
+          <p className="text-[11px] font-medium text-sidebar-foreground/80">A fresh start in every tab</p>
+          <p className="mt-1 text-[11px] leading-relaxed text-muted-foreground">
+            Reviews stay in this tab and reset on refresh.
+          </p>
         </div>
       )}
     </div>
@@ -165,7 +161,7 @@ export function AppShell({ activeTab, onSelectTab, children }) {
       {/* Desktop Sidebar */}
       <aside
         className={cn(
-          "hidden md:block shrink-0 border-r transition-all duration-200 ease-in-out",
+          "hidden shrink-0 border-r md:block",
           collapsed ? "w-18" : "w-64"
         )}
       >
@@ -197,7 +193,7 @@ export function AppShell({ activeTab, onSelectTab, children }) {
 
       {/* Main Content Area */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b bg-background/80 px-4 backdrop-blur-md sm:px-6">
+        <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b bg-background px-4 sm:px-6">
           <div className="flex items-center gap-3">
             <Button
               variant="ghost"
@@ -209,7 +205,7 @@ export function AppShell({ activeTab, onSelectTab, children }) {
               <Menu className="h-5 w-5" />
             </Button>
             <div>
-              <h1 className="text-base font-semibold tracking-tight sm:text-lg">
+              <h1 className="text-sm font-semibold tracking-tight sm:text-base">
                 {activeTitle}
               </h1>
             </div>
@@ -220,9 +216,9 @@ export function AppShell({ activeTab, onSelectTab, children }) {
               <Button
                 size="sm"
                 onClick={() => handleNavSelect("review")}
-                className="hidden sm:inline-flex gap-1.5 bg-linear-to-r from-indigo-600 to-violet-600 text-white hover:from-indigo-500 hover:to-violet-500 shadow-sm"
+                className="hidden gap-1.5 sm:inline-flex"
               >
-                <Sparkles className="h-3.5 w-3.5" />
+                <Code2 className="h-3.5 w-3.5" />
                 New Review
               </Button>
             )}

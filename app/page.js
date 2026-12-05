@@ -92,9 +92,7 @@ export default function Home() {
           globalThis.crypto?.randomUUID?.() ||
           `${Date.now()}-${Math.random().toString(36).slice(2)}`,
       };
-      setSessionReviews((current) =>
-        [sessionReview, ...current].slice(0, 50)
-      );
+      setSessionReviews((current) => [sessionReview, ...current]);
       toast.success("Code analysis complete");
     } catch (error) {
       setReviewError(error.message || "The code review could not be completed.");
@@ -167,6 +165,8 @@ export default function Home() {
         onStartReview={startReview}
         onOpenHistory={() => setActiveTab("history")}
         onSelectReview={selectSessionReview}
+        onOpenExplain={() => setActiveTab("explain")}
+        onOpenLibraries={() => setActiveTab("libraries")}
       />
     );
   } else if (activeTab === "review") {

@@ -1,8 +1,7 @@
 "use client";
 
-import { AlertCircle, ArrowRight, Code2, ShieldCheck, Sparkles } from "lucide-react";
+import { AlertCircle, ArrowRight, Code2, ShieldCheck } from "lucide-react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { CodeEditor } from "./code-editor";
 import { ReviewResults } from "./review-results";
@@ -23,18 +22,14 @@ export function CodeReviewView({
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div className="space-y-2">
           <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="outline" className="gap-1.5 border-primary/25 bg-primary/5 text-primary">
-              <Sparkles className="h-3.5 w-3.5" />
-              BugMaffia Code Review
-            </Badge>
             <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
               <ShieldCheck className="h-3.5 w-3.5 text-emerald-500" />
               Your API key stays server-side
             </span>
           </div>
-          <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">Code review workspace</h2>
+          <h2 className="text-2xl font-semibold tracking-tight">Code review</h2>
           <p className="max-w-2xl text-sm text-muted-foreground">
-            Inspect your code for bugs, performance improvements, and readability — then compare it with a refactored version.
+            Review for bugs, performance, and readability, then compare with a suggested refactor.
           </p>
         </div>
         <div className="hidden items-center gap-2 text-xs text-muted-foreground lg:flex">

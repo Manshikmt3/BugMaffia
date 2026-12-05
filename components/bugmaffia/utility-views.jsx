@@ -16,7 +16,7 @@ export function SettingsView({ editorFontSize, onEditorFontSizeChange }) {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base"><FileCode2 className="h-4 w-4 text-primary" />Code editor</CardTitle>
-          <CardDescription>Editor preferences stay in memory and reset when you leave or refresh.</CardDescription>
+          <CardDescription>Preferences stay in this tab and reset when it is refreshed or closed.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-5">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
@@ -96,7 +96,7 @@ export function HelpView({ mode = "documentation", onStartReview }) {
               <p className="mt-1 text-xs text-muted-foreground">See setup, API endpoints, and environment configuration in the project README.</p>
             </div>
           </div>
-          <a href="https://github.com/Manshikmt3/codesense_ai" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline">
+          <a href="https://github.com/Manshikmt3/BugMaffia" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline">
             Project repository <ExternalLink className="h-3.5 w-3.5" />
           </a>
         </CardContent>

@@ -1,34 +1,34 @@
 @import "tailwindcss";
 @config "../tailwind.config.js";
 
-/* BugMaffia dark theme */
+/* BugMaffia workspace theme */
 @layer base {
   :root {
-    --background: 224 35% 6%;
-    --foreground: 213 31% 94%;
-    --card: 224 28% 10%;
-    --card-foreground: 213 31% 94%;
-    --popover: 224 28% 10%;
-    --popover-foreground: 213 31% 94%;
-    --primary: 245 86% 67%;
-    --primary-foreground: 224 35% 6%;
-    --secondary: 223 24% 15%;
-    --secondary-foreground: 213 31% 94%;
-    --muted: 223 24% 14%;
-    --muted-foreground: 215 20% 65%;
-    --accent: 245 45% 18%;
-    --accent-foreground: 245 90% 82%;
+    --background: 220 12% 8%;
+    --foreground: 40 14% 92%;
+    --card: 220 11% 11%;
+    --card-foreground: 40 14% 92%;
+    --popover: 220 11% 11%;
+    --popover-foreground: 40 14% 92%;
+    --primary: 35 78% 59%;
+    --primary-foreground: 220 16% 8%;
+    --secondary: 220 9% 16%;
+    --secondary-foreground: 40 14% 92%;
+    --muted: 220 9% 15%;
+    --muted-foreground: 220 7% 66%;
+    --accent: 35 24% 19%;
+    --accent-foreground: 37 78% 77%;
     --destructive: 0 72% 51%;
     --destructive-foreground: 210 40% 98%;
-    --border: 223 22% 17%;
-    --input: 223 22% 17%;
-    --ring: 199 89% 58%;
-    --radius: 0.625rem;
-    --sidebar: 224 36% 8%;
-    --sidebar-foreground: 213 31% 90%;
-    --sidebar-border: 223 22% 16%;
-    --editor-bg: 224 34% 7%;
-    --editor-gutter: 224 34% 9%;
+    --border: 220 8% 20%;
+    --input: 220 8% 20%;
+    --ring: 35 78% 59%;
+    --radius: 0.5rem;
+    --sidebar: 220 12% 9%;
+    --sidebar-foreground: 40 14% 90%;
+    --sidebar-border: 220 8% 18%;
+    --editor-bg: 220 13% 8%;
+    --editor-gutter: 220 11% 10%;
     color-scheme: dark;
   }
 
@@ -45,7 +45,6 @@
   }
 
   html {
-    scroll-behavior: smooth;
     background: hsl(var(--background));
   }
 
@@ -59,14 +58,6 @@
     -webkit-tap-highlight-color: transparent;
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    body,
-    [data-slot="card"],
-    [data-slot="button"] {
-      transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
-    }
-  }
-
   code,
   pre,
   textarea.font-mono {
@@ -77,43 +68,43 @@
 
 /* Lightweight Syntax Highlighting Tokens (Theme-Aware) */
 .tok-kw {
-  color: #7c3aed;
+  color: #dfa94c;
   font-weight: 500;
 }
 .tok-str {
-  color: #059669;
+  color: #88bd8c;
 }
 .tok-num {
-  color: #d97706;
+  color: #d99066;
 }
 .tok-cmt {
   color: #64748b;
   font-style: italic;
 }
 .tok-fn {
-  color: #2563eb;
+  color: #d6bd8b;
 }
 .tok-type {
-  color: #0891b2;
+  color: #88b8b2;
 }
 
 .dark .tok-kw {
-  color: #c084fc;
+  color: #e8b65b;
 }
 .dark .tok-str {
-  color: #34d399;
+  color: #9acb9d;
 }
 .dark .tok-num {
-  color: #fbbf24;
+  color: #e29b75;
 }
 .dark .tok-cmt {
   color: #64748b;
 }
 .dark .tok-fn {
-  color: #60a5fa;
+  color: #dcc69c;
 }
 .dark .tok-type {
-  color: #22d3ee;
+  color: #9bc9c2;
 }
 
 /* Subtle custom scrollbars for editor & panels */

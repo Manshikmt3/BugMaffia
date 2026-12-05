@@ -3,6 +3,7 @@
 import { useMemo, useRef } from "react";
 import {
   Check,
+  Code2,
   Copy,
   FileUp,
   Loader2,
@@ -119,7 +120,11 @@ export function CodeEditor({
     }
     const reader = new FileReader();
     reader.onload = () => {
-      const content = String(reader.result || "").slice(0, 10_000);
+      const content = String(reader.result || "");
+      if (content.length > 10_000) {
+        toast.error("File is too long (max 10,000 characters)");
+        return;
+      }
       onCodeChange(content);
       toast.success(`Loaded ${file.name}`);
     };
@@ -129,14 +134,13 @@ export function CodeEditor({
   };
 
   return (
-    <div className="flex h-full flex-col overflow-hidden rounded-xl border bg-card shadow-sm">
+    <div className="flex h-full flex-col overflow-hidden rounded-lg border bg-card">
       {/* Editor Toolbar */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b bg-muted/40 px-3 py-2.5 sm:px-4">
         <div className="flex items-center gap-2.5">
-          <div className="hidden items-center gap-1.5 sm:flex" aria-hidden="true">
-            <span className="h-2.5 w-2.5 rounded-full bg-red-400/80" />
-            <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
-            <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
+          <div className="hidden items-center gap-1.5 text-xs font-medium text-muted-foreground sm:flex">
+            <Code2 className="h-3.5 w-3.5" />
+            <span>Source</span>
           </div>
           <Select value={language} onValueChange={onLanguageChange}>
             <SelectTrigger className="h-8 w-36 bg-background text-xs font-medium">
@@ -201,7 +205,7 @@ export function CodeEditor({
       </div>
 
       <div className="flex justify-end border-b bg-muted/20 px-3 py-1.5 text-[11px] text-muted-foreground sm:px-4">
-        <span>Ctrl/Cmd + Enter to analyze</span>
+        <span>Ctrl/Cmd + Enter to run</span>
       </div>
 
       {/* Code Editor Surface with Line Numbers + Syntax Highlighting */}
@@ -276,7 +280,7 @@ export function CodeEditor({
           type="button"
           onClick={onAnalyze}
           disabled={isLoading || !canAnalyze || code.length > 10_000}
-          className="w-full sm:w-auto gap-2 bg-linear-to-r from-indigo-600 via-violet-600 to-cyan-600 text-white shadow-md shadow-indigo-500/20 hover:opacity-95 disabled:opacity-50"
+          className="w-full gap-2 sm:w-auto"
         >
           {isLoading ? (
             <>
