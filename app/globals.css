@@ -39,6 +39,7 @@
   body {
     background-color: hsl(var(--background));
     color: hsl(var(--foreground));
+    cursor: default;
     margin: 0;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;

@@ -136,7 +136,7 @@ export function DashboardView({
                     key={item.id}
                     type="button"
                     onClick={() => onSelectReview(item)}
-                    className="flex w-full items-center justify-between gap-3 py-3 text-left transition-colors hover:bg-muted/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+                    className="flex w-full cursor-pointer items-center justify-between gap-3 py-3 text-left transition-colors hover:bg-muted/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
                   >
                     <div className="min-w-0">
                       <p className="truncate text-sm font-medium">

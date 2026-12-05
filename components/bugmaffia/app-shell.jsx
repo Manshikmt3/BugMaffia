@@ -53,7 +53,7 @@ function SidebarContent({
         <button
           type="button"
           onClick={() => onSelectTab("dashboard")}
-          className="flex items-center gap-2.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="flex cursor-pointer items-center gap-2.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           aria-label="BugMaffia dashboard"
         >
           <BugMaffiaMark className="h-9 w-9 shrink-0" />
@@ -95,7 +95,7 @@ function SidebarContent({
               aria-current={isActive ? "page" : undefined}
               title={collapsed && !isMobile ? item.label : undefined}
               className={cn(
-                "group flex w-full items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                "group flex w-full cursor-pointer items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                 collapsed && !isMobile && "justify-center px-2",
                 isActive
                   ? "bg-accent text-accent-foreground"

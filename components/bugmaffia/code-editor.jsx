@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef } from "react";
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import {
   Check,
   Code2,
@@ -24,7 +24,6 @@ import {
   SUPPORTED_LANGUAGES,
 } from "./constants";
 import { highlightCodeToHtml } from "./syntax-highlight";
-import { useState } from "react";
 
 export function CodeEditor({
   code,
@@ -43,7 +42,19 @@ export function CodeEditor({
   const textareaRef = useRef(null);
   const preRef = useRef(null);
   const gutterRef = useRef(null);
+  const pendingSelectionRef = useRef(null);
   const canAnalyze = canAnalyzeOverride ?? Boolean(code.trim());
+
+  useLayoutEffect(() => {
+    const pendingSelection = pendingSelectionRef.current;
+    if (!pendingSelection || !textareaRef.current) return;
+
+    textareaRef.current.setSelectionRange(
+      pendingSelection.start,
+      pendingSelection.end
+    );
+    pendingSelectionRef.current = null;
+  }, [code]);
 
   const lines = useMemo(() => {
     const count = Math.max(1, code.split("\n").length);
@@ -82,10 +93,8 @@ export function CodeEditor({
       const start = target.selectionStart;
       const end = target.selectionEnd;
       const next = code.slice(0, start) + "  " + code.slice(end);
+      pendingSelectionRef.current = { start: start + 2, end: start + 2 };
       onCodeChange(next);
-      requestAnimationFrame(() => {
-        target.selectionStart = target.selectionEnd = start + 2;
-      });
     }
   };
 
@@ -257,7 +266,7 @@ export function CodeEditor({
             autoCorrect="off"
             aria-label={`Code editor, ${language}`}
             placeholder=""
-            className="relative z-10 h-full w-full resize-none overflow-auto whitespace-pre bg-transparent p-3 font-mono text-transparent caret-foreground focus:outline-none selection:bg-primary/25"
+            className="relative z-10 h-full w-full cursor-text resize-none overflow-auto whitespace-pre bg-transparent p-3 font-mono text-transparent caret-foreground focus:outline-none selection:bg-primary/25"
             style={{ fontSize: `${fontSize}px`, lineHeight: "1.6" }}
           />
         </div>
