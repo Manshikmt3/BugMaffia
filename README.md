@@ -6,7 +6,6 @@
 > 
 > **Live Demo - https://bugmaffia.vercel.app/**
 
-
 Paste your code, pick a language, and get back:
 
 - 🐛 **Bug detection**
