@@ -16,7 +16,6 @@ Paste your code, pick a language, and get back:
 - 🧭 **Line-by-line code walkthrough**
 - 📦 **Library and dependency analysis**
 - 🏆 **Quality score (1–10)**
-
 ---
 
 ## Requirements
